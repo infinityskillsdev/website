@@ -37,33 +37,33 @@ import { courses } from '../data/courses';
         </p>
 
         <h2 class="text-3xl mt-12 sm:mt-14 mb-6">Why these qualifications</h2>
-        <ul class="space-y-4 text-[17px] text-slate-600 leading-relaxed">
-          <li class="pl-5 border-l-2 border-amber-500">
-            <strong class="text-slate-900 font-medium">Regulated standards.</strong> Awarded by an Ofqual-recognised organisation.
+        <ul class="space-y-4 text-[17px] text-[#28292b] leading-relaxed">
+          <li class="pl-5 border-l-2 border-[#760504]">
+            <strong class="text-[#18181b] font-semibold">Regulated standards.</strong> Awarded by an Ofqual-recognised organisation.
           </li>
-          <li class="pl-5 border-l-2 border-amber-500">
-            <strong class="text-slate-900 font-medium">Clear progression.</strong> Defined levels and credit values that support further study.
+          <li class="pl-5 border-l-2 border-[#760504]">
+            <strong class="text-[#18181b] font-semibold">Clear progression.</strong> Defined levels and credit values that support further study.
           </li>
-          <li class="pl-5 border-l-2 border-amber-500">
-            <strong class="text-slate-900 font-medium">Practical relevance.</strong> Content focused on modern business, management and enterprise.
+          <li class="pl-5 border-l-2 border-[#760504]">
+            <strong class="text-[#18181b] font-semibold">Practical relevance.</strong> Content focused on modern business, management and enterprise.
           </li>
         </ul>
       </div>
 
       <aside class="lg:col-span-5">
-        <div class="lg:sticky lg:top-32 border border-slate-200 rounded-lg p-6 sm:p-8">
-          <h3 class="text-xl">Qualifications we promote</h3>
-          <p class="mt-2 text-sm text-slate-500">{courses.length} Gatehouse Awards qualifications, Levels 2–5</p>
+        <div class="lg:sticky lg:top-32 border border-black/8 rounded-2xl p-6 sm:p-8 bg-white shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
+          <h3 class="text-xl text-[#18181b]">Qualifications we promote</h3>
+          <p class="mt-2 text-sm text-[#54595f]">{courses.length} Gatehouse Awards qualifications, Levels 2–5</p>
           <ul class="mt-6 space-y-3 text-[15px]">
             {courses.map((c) => (
               <li>
-                <a href={`/courses#${c.id}`} class="text-slate-700 hover:text-brand-800 hover:underline underline-offset-4">
+                <a href={`/courses#${c.id}`} class="text-[#28292b] hover:text-[#760504] hover:underline underline-offset-4 transition-colors">
                   {c.title.replace('GA ', '')}
                 </a>
               </li>
             ))}
           </ul>
-          <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col gap-3">
+          <div class="mt-8 pt-6 border-t border-black/10 flex flex-col gap-3">
             <a href="/courses" class="btn-primary">View course details</a>
             <a href="https://gatehouseawards.org/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
               Visit gatehouseawards.org ↗
@@ -75,8 +75,8 @@ import { courses } from '../data/courses';
   </section>
 
   <section class="container-site">
-    <div class="bg-brand-50 border border-slate-200 rounded-lg p-6 sm:p-8 text-sm text-slate-600 leading-relaxed">
-      <strong class="text-slate-900 font-medium">Please note:</strong> qualifications are developed and awarded by
+    <div class="bg-[#EAEBEC] border border-black/8 rounded-xl p-6 sm:p-8 text-sm text-[#28292b] leading-relaxed">
+      <strong class="text-[#18181b] font-semibold">Please note:</strong> qualifications are developed and awarded by
       Gatehouse Awards. Infinity International Skills Development Ltd promotes selected qualifications and provides
       educational guidance and learner support.
     </div>

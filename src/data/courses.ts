@@ -18,6 +18,93 @@ export interface Course {
   highlight?: boolean;
 }
 
+export interface CourseVisual {
+  image: string;
+  alt: string;
+  eyebrow: string;
+  focus: string;
+}
+
+const COURSE_VISUALS: Record<string, CourseVisual> = {
+  'ga-level-2-skills-for-business': {
+    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=75&auto=format&fit=crop',
+    alt: 'Learners building foundational business skills',
+    eyebrow: 'GA Level 2 Diploma in',
+    focus: 'Skills for Business',
+  },
+  'ga-level-3-business-innovation': {
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=75&auto=format&fit=crop',
+    alt: 'Business innovation study workspace with laptop',
+    eyebrow: 'GA Level 3 Diploma in',
+    focus: 'Business Innovation',
+  },
+  'ga-level-3-business-innovation-entrepreneurial': {
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=75&auto=format&fit=crop',
+    alt: 'Entrepreneurial planning and business strategy desk',
+    eyebrow: 'GA Level 3 Diploma in',
+    focus: 'Innovation & Enterprise',
+  },
+  'ga-level-4-business-management': {
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=75&auto=format&fit=crop',
+    alt: 'Business management analytics and planning desk',
+    eyebrow: 'GA Level 4 Diploma in',
+    focus: 'Business Management',
+  },
+  'ga-level-5-business-management': {
+    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=75&auto=format&fit=crop',
+    alt: 'Collaborative business leadership session',
+    eyebrow: 'GA Level 5 Diploma in',
+    focus: 'Business Management',
+  },
+  'ga-level-5-extended-business-management': {
+    image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=900&q=75&auto=format&fit=crop',
+    alt: 'London business district skyline for extended management diploma',
+    eyebrow: 'GA Level 5 Extended',
+    focus: 'Business Management',
+  },
+  'ga-level-3-foundation-business-management': {
+    image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=900&q=75&auto=format&fit=crop',
+    alt: 'International foundation students studying together',
+    eyebrow: 'GA Level 3 International',
+    focus: 'Foundation in Business',
+  },
+  'ga-level-3-foundation-business-technology': {
+    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=900&q=75&auto=format&fit=crop',
+    alt: 'Modern technology systems for business and technology studies',
+    eyebrow: 'GA Level 3 International',
+    focus: 'Business & Technology',
+  },
+  'ga-level-3-business-admin-60': {
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=75&auto=format&fit=crop',
+    alt: 'Professional office workspace for business administration',
+    eyebrow: 'GA Level 3 · 60 Credits',
+    focus: 'Business Administration',
+  },
+  'ga-level-3-business-admin-90': {
+    image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=900&q=75&auto=format&fit=crop',
+    alt: 'Students preparing for administrative management careers',
+    eyebrow: 'GA Level 3 · 90 Credits',
+    focus: 'Business Administration',
+  },
+  'ga-level-3-business-admin-120': {
+    image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=900&q=75&auto=format&fit=crop',
+    alt: 'London business environment for 120-credit diploma',
+    eyebrow: 'GA Level 3 · 120 Credits',
+    focus: 'Business Administration',
+  },
+};
+
+export function getCourseVisual(course: Course): CourseVisual {
+  return (
+    COURSE_VISUALS[course.id] ?? {
+      image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=75&auto=format&fit=crop',
+      alt: course.title,
+      eyebrow: course.level,
+      focus: course.shortTitle,
+    }
+  );
+}
+
 export const courses: Course[] = [
   {
     id: 'ga-level-2-skills-for-business',

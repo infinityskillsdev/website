@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import CourseCard from '../components/CourseCard.astro';
 import { courses } from '../data/courses';
 
 const featured = courses.filter((c) => c.highlight).slice(0, 4);
@@ -10,12 +11,6 @@ const services = [
     title: 'Personalised Learning Guidance',
     text: 'One-to-one advice tailored to your previous education and career goals, helping you choose the right qualification route with confidence.',
     badge: 'Guidance',
-    cardBg: 'bg-[#FDF2EE]',
-    cardBorder: 'border-[#EBC6B8] hover:border-[#B5532E]',
-    topRule: 'border-t-[#B5532E]',
-    iconBg: 'bg-[#B5532E] text-white',
-    badgeStyle: 'bg-[#F9E1D8] text-[#7D3216]',
-    linkColor: 'text-[#963E1D] hover:text-[#6B2A11]',
     icon: 'compass',
   },
   {
@@ -23,12 +18,6 @@ const services = [
     title: 'Tutoring Support',
     text: 'Access to experienced subject tutors who help strengthen your knowledge, prepare for assessments, and build successful study habits.',
     badge: 'Tutoring',
-    cardBg: 'bg-[#EDF5F7]',
-    cardBorder: 'border-[#C2DCE3] hover:border-[#144D5E]',
-    topRule: 'border-t-[#144D5E]',
-    iconBg: 'bg-[#144D5E] text-white',
-    badgeStyle: 'bg-[#D7E9EE] text-[#0E3946]',
-    linkColor: 'text-[#144D5E] hover:text-[#0B2D38]',
     icon: 'tutoring',
   },
   {
@@ -36,12 +25,6 @@ const services = [
     title: 'Skills Development',
     text: 'Practical opportunities to develop commercial, administrative and entrepreneurial capabilities that prepare you for the workplace.',
     badge: 'Skills',
-    cardBg: 'bg-[#EFF6F2]',
-    cardBorder: 'border-[#C1DDD1] hover:border-[#174E3B]',
-    topRule: 'border-t-[#174E3B]',
-    iconBg: 'bg-[#174E3B] text-white',
-    badgeStyle: 'bg-[#D6EAE0] text-[#113B2C]',
-    linkColor: 'text-[#174E3B] hover:text-[#0E3326]',
     icon: 'skills',
   },
   {
@@ -49,12 +32,6 @@ const services = [
     title: 'University Admissions Guidance',
     text: 'Structured support in understanding UK higher education pathways, entry requirements, UCAS applications, and foundation routes.',
     badge: 'Admissions',
-    cardBg: 'bg-[#FAF0F2]',
-    cardBorder: 'border-[#E5C4CC] hover:border-[#742233]',
-    topRule: 'border-t-[#742233]',
-    iconBg: 'bg-[#742233] text-white',
-    badgeStyle: 'bg-[#F2DCE1] text-[#591826]',
-    linkColor: 'text-[#742233] hover:text-[#4F1521]',
     icon: 'admissions',
   },
 ];
@@ -66,13 +43,6 @@ const pathwaySteps = [
     title: 'Foundation & Entry Pathways',
     description: 'Establish core business, IT, and administrative skills. Perfect for learners preparing for higher education or entering employment.',
     target: 'Age 16+ · High School graduates',
-    cardBg: 'bg-[#FDF7EC]',
-    borderColor: 'border-[#E8D5B5] hover:border-[#C48329]',
-    topBar: 'bg-[#C48329]',
-    badgeColor: 'bg-[#F4E4C3] text-[#6E450D]',
-    stepBadge: 'bg-[#C48329] text-white',
-    footerBg: 'bg-[#F6EAD3] border-t border-[#E8D5B5] text-[#5E3A09]',
-    exploreLink: 'text-[#8C5810] hover:text-[#5E3A09]',
   },
   {
     step: '02',
@@ -80,13 +50,6 @@ const pathwaySteps = [
     title: 'Advanced Business & Management',
     description: 'Equivalent in academic rigor to the first two years of a UK undergraduate degree, covering leadership, strategy, and operations.',
     target: 'Undergraduate level study',
-    cardBg: 'bg-[#EFF6F8]',
-    borderColor: 'border-[#C2DCE3] hover:border-[#144D5E]',
-    topBar: 'bg-[#144D5E]',
-    badgeColor: 'bg-[#D7E9EE] text-[#0E3946]',
-    stepBadge: 'bg-[#144D5E] text-white',
-    footerBg: 'bg-[#DFEEF2] border-t border-[#C2DCE3] text-[#0E3946]',
-    exploreLink: 'text-[#144D5E] hover:text-[#092832]',
   },
   {
     step: '03',
@@ -94,71 +57,8 @@ const pathwaySteps = [
     title: 'Degree Top-Up & Career Advancement',
     description: 'Use your recognised credits towards university progression, Bachelor top-up degrees, or managerial positions in the international marketplace.',
     target: 'University & Professional roles',
-    cardBg: 'bg-[#EFF6F2]',
-    borderColor: 'border-[#C1DDD1] hover:border-[#174E3B]',
-    topBar: 'bg-[#174E3B]',
-    badgeColor: 'bg-[#D6EAE0] text-[#113B2C]',
-    stepBadge: 'bg-[#174E3B] text-white',
-    footerBg: 'bg-[#DCECE4] border-t border-[#C1DDD1] text-[#113B2C]',
-    exploreLink: 'text-[#174E3B] hover:text-[#0B2B20]',
   },
 ];
-
-function getCourseTheme(level: string, category: string) {
-  if (category === 'International Foundation') {
-    return {
-      cardBg: 'bg-[#F0F7F3]',
-      border: 'border-[#C3DFD0] border-l-4 border-l-[#174E3B] hover:border-[#174E3B]',
-      badgeBg: 'bg-[#174E3B] text-white',
-      creditsBg: 'bg-[#DCEEE4] text-[#113B2C]',
-      dotColor: 'bg-[#174E3B]',
-      tagText: 'text-[#113B2C]',
-      titleHover: 'hover:text-[#174E3B]',
-    };
-  }
-  if (level.includes('Level 5')) {
-    return {
-      cardBg: 'bg-[#FAF1F3]',
-      border: 'border-[#E5C4CC] border-l-4 border-l-[#742233] hover:border-[#742233]',
-      badgeBg: 'bg-[#742233] text-white',
-      creditsBg: 'bg-[#F2DCE1] text-[#591826]',
-      dotColor: 'bg-[#742233]',
-      tagText: 'text-[#591826]',
-      titleHover: 'hover:text-[#742233]',
-    };
-  }
-  if (level.includes('Level 4')) {
-    return {
-      cardBg: 'bg-[#F0F6F8]',
-      border: 'border-[#C5DCE3] border-l-4 border-l-[#144D5E] hover:border-[#144D5E]',
-      badgeBg: 'bg-[#144D5E] text-white',
-      creditsBg: 'bg-[#DCEBF0] text-[#0E3946]',
-      dotColor: 'bg-[#144D5E]',
-      tagText: 'text-[#0E3946]',
-      titleHover: 'hover:text-[#144D5E]',
-    };
-  }
-  if (level.includes('Level 3')) {
-    return {
-      cardBg: 'bg-[#FDF8EE]',
-      border: 'border-[#E8D7B9] border-l-4 border-l-[#C48329] hover:border-[#C48329]',
-      badgeBg: 'bg-[#C48329] text-white',
-      creditsBg: 'bg-[#F4E6CA] text-[#6E450D]',
-      dotColor: 'bg-[#C48329]',
-      tagText: 'text-[#6E450D]',
-      titleHover: 'hover:text-[#9E6518]',
-    };
-  }
-  return {
-    cardBg: 'bg-[#F5F4F0]',
-    border: 'border-slate-300 border-l-4 border-l-[#102347] hover:border-[#102347]',
-    badgeBg: 'bg-[#102347] text-white',
-    creditsBg: 'bg-slate-200 text-[#102347]',
-    dotColor: 'bg-[#102347]',
-    tagText: 'text-[#102347]',
-    titleHover: 'hover:text-[#102347]',
-  };
-}
 ---
 
 <Layout
@@ -166,29 +66,29 @@ function getCourseTheme(level: string, category: string) {
   title="Empowering Learners. Inspiring Futures."
   description="Infinity International Skills Development Ltd supports learners through personalised educational guidance, skills development and access to recognised Gatehouse Awards qualifications."
 >
-  <!-- Hero Section -->
-  <section class="border-b border-[#E5DFD3] bg-[#FAF8F4]">
+  <!-- Hero Section: Deep Crimson Editorial Split -->
+  <section class="bg-[#760504] text-white border-b border-[#560303]">
     <div class="container-site grid lg:grid-cols-12 gap-10 lg:gap-14 items-center py-12 sm:py-16 lg:py-22">
       <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#EFE9DD] border border-[#DDD3C1] text-[#102347] mb-6">
-          <span class="w-2 h-2 rounded-xs bg-[#B8893B] shrink-0"></span>
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md text-xs font-semibold bg-white/10 border border-white/20 text-white mb-6">
+          <span class="w-2 h-2 rounded-xs bg-[#F3D382] shrink-0"></span>
           <span class="tracking-wide uppercase">Educational Support &amp; Regulated UK Qualifications</span>
         </div>
 
-        <h1 class="text-[34px] sm:text-5xl lg:text-6xl leading-[1.12] sm:leading-[1.1] text-[#102347] font-serif">
+        <h1 class="text-[34px] sm:text-5xl lg:text-6xl leading-[1.12] sm:leading-[1.1] text-white font-serif">
           Empowering Learners.
-          <span class="block text-[#B5532E] italic font-serif mt-1 sm:mt-0">Inspiring Futures.</span>
+          <span class="block text-[#F8D7D7] italic font-serif mt-1 sm:mt-0">Inspiring Futures.</span>
         </h1>
 
-        <p class="mt-6 text-base sm:text-lg text-slate-700 leading-relaxed max-w-xl">
-          At <strong class="text-[#102347] font-semibold">Infinity International Skills Development Ltd</strong>, we believe quality education should be accessible to everyone. We support learners through personalised guidance, skills development and access to information about recognised UK professional qualifications.
+        <p class="mt-6 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
+          At <strong class="text-white font-semibold">Infinity International Skills Development Ltd</strong>, we believe quality education should be accessible to everyone. We support learners through personalised guidance, skills development and access to information about recognised UK professional qualifications.
         </p>
 
         <!-- CTAs -->
         <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-3.5 sm:items-center">
           <a
             href="/courses"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold bg-[#102347] hover:bg-[#0A1833] text-white transition-colors"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold bg-white text-[#760504] hover:bg-[#EAEBEC] transition-colors shadow-xs"
           >
             <span>Explore Courses</span>
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -199,7 +99,7 @@ function getCourseTheme(level: string, category: string) {
             href="https://wa.me/442045692266?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20UK%20qualifications%20and%20admissions."
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg text-sm font-semibold bg-[#174E3B] hover:bg-[#113B2C] text-white transition-colors"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-xs"
           >
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
               <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.075-2.227-.557-1.745-.722-2.883-2.502-2.97-2.618-.087-.116-.708-.941-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.087-.179.182-.077.357.101.174.453.748.971 1.209.669.595 1.233.78 1.408.867.174.087.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.158.572 4.184 1.574 5.938l-1.574 5.754 5.922-1.553c1.706.942 3.666 1.477 5.753 1.477 6.627 0 12-5.373 12-12 0-6.627-5.373-12-12-12z" />
@@ -208,17 +108,17 @@ function getCourseTheme(level: string, category: string) {
           </a>
           <a
             href="/contact"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg text-sm font-semibold border border-[#C9C0B0] text-[#102347] bg-white hover:border-[#102347] transition-colors"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg text-sm font-semibold border border-white/35 text-white bg-transparent hover:bg-white/10 transition-colors"
           >
             <span>Make an Enquiry</span>
           </a>
         </div>
       </div>
 
-      <!-- Hero Visual Image with Offset Solid Frame -->
+      <!-- Hero Visual Image with Subtle Asymmetric Academic Frame -->
       <div class="lg:col-span-5 relative">
-        <div class="hidden sm:block absolute inset-0 translate-x-3 translate-y-3 rounded-xl bg-[#B8893B]/25 border border-[#B8893B]/40" aria-hidden="true"></div>
-        <div class="relative rounded-xl overflow-hidden border border-[#DDD3C1] bg-white shadow-md">
+        <div class="hidden sm:block absolute inset-0 translate-x-3 translate-y-3 rounded-tl-3xl rounded-tr-xl rounded-bl-xl rounded-br-[48px] bg-black/20 border border-white/15" aria-hidden="true"></div>
+        <div class="relative rounded-tl-3xl rounded-tr-xl rounded-bl-xl rounded-br-[48px] overflow-hidden border border-white/20 bg-white shadow-xl">
           <img
             src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1000&q=75&auto=format&fit=crop"
             alt="Students collaborating on coursework"
@@ -229,112 +129,112 @@ function getCourseTheme(level: string, category: string) {
           />
         </div>
 
-        <!-- Crisp Navy Accreditation Card -->
-        <div class="mt-4 sm:mt-0 flex sm:absolute sm:-bottom-5 sm:-left-5 bg-[#102347] text-white rounded-lg px-4 py-3.5 shadow-lg items-center gap-3 border border-[#233B6B]">
-          <div class="w-9 h-9 rounded-md bg-[#B8893B] text-[#102347] flex items-center justify-center font-bold text-base shrink-0">
+        <!-- Crisp White & Crimson Accreditation Card -->
+        <div class="mt-4 sm:mt-0 flex sm:absolute sm:-bottom-5 sm:-left-5 bg-white text-[#18181b] rounded-xl px-4 py-3.5 shadow-[0_10px_28px_rgba(0,0,0,0.18)] items-center gap-3 border border-black/8">
+          <div class="w-9 h-9 rounded-lg bg-[#760504] text-white flex items-center justify-center font-bold text-base shrink-0">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           </div>
           <div class="text-xs leading-snug">
-            <span class="block font-bold text-white text-sm">Ofqual Regulated</span>
-            <span class="text-[#E6C98F]">Gatehouse Awards Qualifications</span>
+            <span class="block font-bold text-[#18181b] text-sm">Ofqual Regulated</span>
+            <span class="text-[#760504] font-semibold">Gatehouse Awards Qualifications</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Credibility & Fast Facts Strip: 4 Bold Color-Blocked Tiles -->
-  <section class="border-b border-[#E5DFD3] bg-[#F2EDE3] py-8">
+  <!-- Credibility & Fast Facts Strip: Uniform White Cards on Cool Light Gray -->
+  <section class="border-b border-black/8 bg-[#EAEBEC] py-8 sm:py-10">
     <div class="container-site grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="flex items-center gap-4 bg-[#102347] text-white p-5 rounded-xl shadow-xs">
-        <div class="w-11 h-11 rounded-lg bg-white/10 text-[#E6B86A] flex items-center justify-center shrink-0">
+      <div class="flex items-center gap-4 bg-white text-[#18181b] p-5 rounded-xl border border-black/8 shadow-xs">
+        <div class="w-11 h-11 rounded-lg bg-[#760504] text-white flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-5.825-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
           </svg>
         </div>
         <div>
-          <div class="font-bold text-base leading-snug">11 Qualifications</div>
-          <div class="text-xs text-slate-300 mt-0.5">Levels 2 to 5 Diplomas</div>
+          <div class="font-bold text-base leading-snug text-[#18181b]">11 Qualifications</div>
+          <div class="text-xs text-[#54595f] mt-0.5">Levels 2 to 5 Diplomas</div>
         </div>
       </div>
 
-      <div class="flex items-center gap-4 bg-[#174E3B] text-white p-5 rounded-xl shadow-xs">
-        <div class="w-11 h-11 rounded-lg bg-white/10 text-[#A7DFC5] flex items-center justify-center shrink-0">
+      <div class="flex items-center gap-4 bg-white text-[#18181b] p-5 rounded-xl border border-black/8 shadow-xs">
+        <div class="w-11 h-11 rounded-lg bg-[#760504] text-white flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
           </svg>
         </div>
         <div>
-          <div class="font-bold text-base leading-snug">Gatehouse Awards</div>
-          <div class="text-xs text-[#CBE9DA] mt-0.5">UK Ofqual-Regulated Body</div>
+          <div class="font-bold text-base leading-snug text-[#18181b]">Gatehouse Awards</div>
+          <div class="text-xs text-[#54595f] mt-0.5">UK Ofqual-Regulated Body</div>
         </div>
       </div>
 
-      <div class="flex items-center gap-4 bg-[#742233] text-white p-5 rounded-xl shadow-xs">
-        <div class="w-11 h-11 rounded-lg bg-white/10 text-[#F3C6CF] flex items-center justify-center shrink-0">
+      <div class="flex items-center gap-4 bg-white text-[#18181b] p-5 rounded-xl border border-black/8 shadow-xs">
+        <div class="w-11 h-11 rounded-lg bg-[#760504] text-white flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
         </div>
         <div>
-          <div class="font-bold text-base leading-snug">London Headquarters</div>
-          <div class="text-xs text-[#F5D6DC] mt-0.5">38 Woodgrange Rd, E7 0QH</div>
+          <div class="font-bold text-base leading-snug text-[#18181b]">London Headquarters</div>
+          <div class="text-xs text-[#54595f] mt-0.5">38 Woodgrange Rd, E7 0QH</div>
         </div>
       </div>
 
-      <div class="flex items-center gap-4 bg-[#144D5E] text-white p-5 rounded-xl shadow-xs">
-        <div class="w-11 h-11 rounded-lg bg-white/10 text-[#A8DFEE] flex items-center justify-center shrink-0">
+      <div class="flex items-center gap-4 bg-white text-[#18181b] p-5 rounded-xl border border-black/8 shadow-xs">
+        <div class="w-11 h-11 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
           </svg>
         </div>
         <div>
-          <div class="font-bold text-base leading-snug">WhatsApp Support</div>
-          <div class="text-xs text-[#C7E9F3] mt-0.5">+44 20 4569 2266</div>
+          <div class="font-bold text-base leading-snug text-[#18181b]">WhatsApp Support</div>
+          <div class="text-xs text-[#54595f] mt-0.5">+44 20 4569 2266</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section: Progression Pathway -->
-  <section class="py-14 sm:py-20 lg:py-24 bg-white border-b border-[#E5DFD3]">
+  <!-- Section: Progression Pathway (White Canvas) -->
+  <section class="py-14 sm:py-20 lg:py-24 bg-white border-b border-black/8">
     <div class="container-site">
       <div class="text-left md:text-center max-w-3xl md:mx-auto mb-10 sm:mb-14">
-        <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#963E1D] bg-[#FDF2EE] border border-[#EBC6B8] px-3.5 py-1 rounded-md mb-3">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#760504] bg-[#FDF2F2] border border-[#f5c6c6] px-3.5 py-1 rounded-md mb-3">
           Your Educational Journey
         </span>
-        <h2 class="text-3xl md:text-4xl text-[#102347] font-serif">
+        <h2 class="text-3xl md:text-4xl text-[#18181b] font-serif">
           Progression Pathway to UK Higher Education &amp; Careers
         </h2>
-        <p class="mt-4 text-slate-600 text-base sm:text-lg">
-          Our qualifications provide recognized credit-bearing milestones, allowing learners to advance step-by-step from foundational learning into advanced diplomas and university degrees.
+        <p class="mt-4 text-[#54595f] text-base sm:text-lg">
+          Our qualifications provide recognised credit-bearing milestones, allowing learners to advance step-by-step from foundational learning into advanced diplomas and university degrees.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
         {pathwaySteps.map((s) => (
-          <div class={`rounded-xl border ${s.borderColor} ${s.cardBg} flex flex-col justify-between overflow-hidden transition-colors`}>
-            <div class={`h-2 w-full ${s.topBar}`}></div>
+          <div class="bg-white border border-black/8 rounded-tl-[44px] rounded-br-[44px] rounded-tr-none rounded-bl-none shadow-[0_0_18px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_28px_rgba(0,0,0,0.12)] flex flex-col justify-between overflow-hidden transition-all">
+            <div class="h-1.5 w-full bg-[#760504]"></div>
 
             <div class="p-6 sm:p-8">
               <div class="flex items-center justify-between gap-2 mb-5">
-                <span class={`text-xs font-bold px-2.5 py-1 rounded-md ${s.badgeColor}`}>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-[#FDF2F2] text-[#760504]">
                   {s.level}
                 </span>
-                <span class={`w-9 h-9 rounded-lg ${s.stepBadge} flex items-center justify-center font-serif font-bold text-sm shrink-0`}>
+                <span class="w-9 h-9 rounded-tl-[12px] rounded-br-[12px] bg-[#760504] text-white flex items-center justify-center font-serif font-bold text-sm shrink-0">
                   {s.step}
                 </span>
               </div>
-              <h3 class="text-xl font-bold text-[#102347] mb-3">{s.title}</h3>
-              <p class="text-sm text-slate-700 leading-relaxed">{s.description}</p>
+              <h3 class="text-xl font-bold text-[#18181b] mb-3">{s.title}</h3>
+              <p class="text-sm text-[#28292b] leading-relaxed">{s.description}</p>
             </div>
 
-            <div class={`px-6 sm:px-8 py-4 ${s.footerBg} flex items-center justify-between gap-2 text-xs`}>
+            <div class="px-6 sm:px-8 py-4 bg-[#EAEBEC]/65 border-t border-black/8 flex items-center justify-between gap-2 text-xs text-[#28292b]">
               <span class="font-semibold">{s.target}</span>
-              <a href="/courses" class={`font-bold ${s.exploreLink} underline-offset-4 hover:underline inline-flex items-center gap-1 shrink-0 whitespace-nowrap`}>
+              <a href="/courses" class="font-bold text-[#760504] hover:text-[#941210] underline-offset-4 hover:underline inline-flex items-center gap-1 shrink-0 whitespace-nowrap">
                 <span>Explore</span>
                 <span>→</span>
               </a>
@@ -344,7 +244,7 @@ function getCourseTheme(level: string, category: string) {
       </div>
 
       <div class="mt-10 sm:mt-12 text-left md:text-center">
-        <p class="text-sm text-slate-600 max-w-2xl md:mx-auto">
+        <p class="text-sm text-[#54595f] max-w-2xl md:mx-auto">
           Need personalized advice on which stage aligns with your current qualifications or HSC / A-Level results?
         </p>
         <div class="mt-5 flex flex-col sm:flex-row sm:justify-start md:justify-center gap-3">
@@ -352,13 +252,13 @@ function getCourseTheme(level: string, category: string) {
             href="https://wa.me/442045692266?text=Hello%2C%20I%20am%20from%20Bangladesh%20and%20would%20like%20guidance%20on%20UK%20course%20progression."
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-lg text-xs font-semibold bg-[#174E3B] hover:bg-[#113B2C] text-white transition-colors"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
           >
             Ask an Advisor on WhatsApp
           </a>
           <a
             href="/contact"
-            class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 sm:py-2.5 rounded-lg text-xs font-semibold bg-white border border-[#C9C0B0] text-[#102347] hover:border-[#102347] transition-colors"
+            class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 sm:py-2.5 rounded-lg text-xs font-semibold bg-white border border-black/15 text-[#18181b] hover:border-[#760504] hover:text-[#760504] transition-colors"
           >
             Book an Advisory Call
           </a>
@@ -367,29 +267,29 @@ function getCourseTheme(level: string, category: string) {
     </div>
   </section>
 
-  <!-- Educational Services -->
-  <section class="py-14 sm:py-20 lg:py-24 bg-[#FAF8F4] border-b border-[#E5DFD3]">
+  <!-- Educational Services (Cool Light Gray Band) -->
+  <section class="py-14 sm:py-20 lg:py-24 bg-[#EAEBEC] border-b border-black/8">
     <div class="container-site">
       <div class="max-w-2xl">
-        <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#144D5E] bg-[#EDF5F7] border border-[#C2DCE3] px-3.5 py-1 rounded-md mb-3">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#760504] bg-white border border-black/10 px-3.5 py-1 rounded-md mb-3">
           Support Services
         </span>
-        <h2 class="text-3xl md:text-4xl text-[#102347] font-serif">Our Educational Services</h2>
-        <p class="mt-3 text-lg text-slate-600">Dedicated guidance at every stage of your learning journey.</p>
+        <h2 class="text-3xl md:text-4xl text-[#18181b] font-serif">Our Educational Services</h2>
+        <p class="mt-3 text-lg text-[#54595f]">Dedicated guidance at every stage of your learning journey.</p>
       </div>
 
       <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {services.map((s) => (
-          <div class={`rounded-xl border border-t-4 ${s.cardBorder} ${s.topRule} ${s.cardBg} p-6 flex flex-col justify-between transition-colors`}>
+          <div class="rounded-tl-[40px] rounded-br-[40px] rounded-tr-none rounded-bl-none border border-black/8 border-t-4 border-t-[#760504] bg-white p-6 flex flex-col justify-between shadow-[0_0_16px_rgba(0,0,0,0.08)] hover:shadow-[0_10px_28px_rgba(0,0,0,0.12)] transition-all">
             <div>
               <div class="flex items-center justify-between mb-5">
-                <span class={`text-[11px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider ${s.badgeStyle}`}>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider bg-[#FDF2F2] text-[#760504]">
                   {s.badge}
                 </span>
-                <span class="text-sm font-serif font-bold text-slate-400">{s.number}</span>
+                <span class="text-sm font-serif font-bold text-[#718096]">{s.number}</span>
               </div>
 
-              <div class={`w-11 h-11 rounded-lg ${s.iconBg} flex items-center justify-center mb-4`}>
+              <div class="w-11 h-11 rounded-tl-[14px] rounded-br-[14px] bg-[#760504] text-white flex items-center justify-center mb-4">
                 {s.icon === 'compass' && (
                   <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.5 6.5l-2 5.5-5.5 2 2-5.5 5.5-2z" />
@@ -412,12 +312,12 @@ function getCourseTheme(level: string, category: string) {
                 )}
               </div>
 
-              <h3 class="text-lg font-bold text-[#102347] mb-2 leading-snug">{s.title}</h3>
-              <p class="text-sm text-slate-700 leading-relaxed">{s.text}</p>
+              <h3 class="text-lg font-bold text-[#18181b] mb-2 leading-snug">{s.title}</h3>
+              <p class="text-sm text-[#28292b] leading-relaxed">{s.text}</p>
             </div>
 
-            <div class="pt-4 mt-5 border-t border-black/10">
-              <a href="/contact" class={`text-xs font-bold ${s.linkColor} inline-flex items-center gap-1 hover:underline underline-offset-4`}>
+            <div class="pt-4 mt-5 border-t border-black/8">
+              <a href="/contact" class="text-xs font-bold text-[#760504] hover:text-[#941210] inline-flex items-center gap-1 hover:underline underline-offset-4">
                 <span>Request details</span>
                 <span>→</span>
               </a>
@@ -428,121 +328,54 @@ function getCourseTheme(level: string, category: string) {
     </div>
   </section>
 
-  <!-- Featured Qualifications -->
-  <section class="py-14 sm:py-20 lg:py-26 bg-white">
+  <!-- Featured Qualifications (White Canvas) -->
+  <section class="py-14 sm:py-20 lg:py-24 bg-white">
     <div class="container-site">
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 sm:mb-12">
         <div class="max-w-2xl">
-          <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#6E450D] bg-[#FDF7EC] border border-[#E8D5B5] px-3.5 py-1 rounded-md mb-3">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#760504] bg-[#FDF2F2] border border-[#f5c6c6] px-3.5 py-1 rounded-md mb-3">
             Regulated Programmes
           </span>
-          <h2 class="text-3xl md:text-4xl text-[#102347] font-serif">Featured Gatehouse Awards Diplomas</h2>
-          <p class="mt-3 text-slate-600 text-base sm:text-lg">
+          <h2 class="text-3xl md:text-4xl text-[#18181b] font-serif">Featured Gatehouse Awards Diplomas</h2>
+          <p class="mt-3 text-[#54595f] text-base sm:text-lg">
             Regulated qualifications in business innovation, management and international foundation studies.
           </p>
         </div>
         <a
           href="/courses"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-white border border-[#102347] text-[#102347] hover:bg-[#FAF8F4] transition-colors shrink-0 md:self-auto self-start"
+          class="btn-primary !py-2.5 !px-5 shrink-0 md:self-auto self-start"
         >
           <span>View All 11 Qualifications</span>
           <span>→</span>
         </a>
       </div>
 
-      <div class="space-y-4">
-        {featured.map((c) => {
-          const theme = getCourseTheme(c.level, c.category);
-          return (
-            <div class={`rounded-xl border ${theme.cardBg} ${theme.border} p-5 sm:p-7 transition-colors`}>
-              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-6">
-                <div class="flex flex-col sm:flex-row items-start gap-3 sm:gap-5">
-                  <span class={`text-xs font-bold px-3 py-1.5 rounded-md uppercase tracking-wider shrink-0 sm:mt-0.5 ${theme.badgeBg}`}>
-                    {c.level}
-                  </span>
-
-                  <div class="space-y-2">
-                    <div class="flex flex-wrap items-center gap-2.5">
-                      <a
-                        href={`/courses#${c.id}`}
-                        class={`font-serif text-lg sm:text-xl font-bold text-[#102347] ${theme.titleHover} transition-colors`}
-                      >
-                        {c.title}
-                      </a>
-                      {c.credits && (
-                        <span class={`text-xs font-semibold ${theme.creditsBg} px-2.5 py-0.5 rounded-md font-mono`}>
-                          {c.credits} Credits
-                        </span>
-                      )}
-                    </div>
-
-                    <p class="text-sm text-slate-700 line-clamp-2 max-w-3xl leading-relaxed">
-                      {c.overview}
-                    </p>
-
-                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-600 pt-1">
-                      <span class={`inline-flex items-center gap-1.5 font-semibold ${theme.tagText}`}>
-                        <span class={`w-2 h-2 rounded-xs ${theme.dotColor}`}></span>
-                        {c.category}
-                      </span>
-                      {c.qualificationRef && !c.qualificationRef.includes('confirmed') && (
-                        <>
-                          <span class="text-slate-400">•</span>
-                          <span>QAN Ref: <strong class="font-mono text-[#102347]">{c.qualificationRef}</strong></span>
-                        </>
-                      )}
-                      <span class="text-slate-400">•</span>
-                      <span>Awarding Body: <strong class="text-slate-800">Gatehouse Awards</strong></span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0 w-full sm:w-auto lg:self-center">
-                  <a
-                    href={`https://wa.me/442045692266?text=Hello%2C%20I%20am%20enquiring%20about%20${encodeURIComponent(c.title)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#174E3B] hover:bg-[#113B2C] text-white transition-colors"
-                  >
-                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.075-2.227-.557-1.745-.722-2.883-2.502-2.97-2.618-.087-.116-.708-.941-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.087-.179.182-.077.357.101.174.453.748.971 1.209.669.595 1.233.78 1.408.867.174.087.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.158.572 4.184 1.574 5.938l-1.574 5.754 5.922-1.553c1.706.942 3.666 1.477 5.753 1.477 6.627 0 12-5.373 12-12 0-6.627-5.373-12-12-12z" />
-                    </svg>
-                    <span>WhatsApp</span>
-                  </a>
-                  <a
-                    href={`/courses#${c.id}`}
-                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-4 py-2.5 rounded-lg text-xs font-semibold border border-[#C9C0B0] text-[#102347] bg-white hover:border-[#102347] transition-colors"
-                  >
-                    <span>View Course</span>
-                    <span>→</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {featured.map((c) => (
+          <CourseCard course={c} href={`/courses#${c.id}`} />
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Partner Spotlight: Deep Oxford Navy + Warm Cream Accreditation Panel -->
-  <section class="py-14 sm:py-20 bg-[#FAF8F4] border-y border-[#E5DFD3]">
+  <!-- Partner Spotlight: Contained Deep Crimson Panel on Cool Gray Band -->
+  <section class="py-14 sm:py-20 bg-[#EAEBEC] border-y border-black/8">
     <div class="container-site">
-      <div class="grid lg:grid-cols-12 gap-8 items-center bg-[#102347] text-white rounded-2xl p-6 sm:p-12 shadow-lg">
+      <div class="grid lg:grid-cols-12 gap-8 items-center bg-[#760504] text-white rounded-tl-3xl rounded-tr-xl rounded-bl-xl rounded-br-3xl p-6 sm:p-12 shadow-lg">
         <div class="lg:col-span-8 space-y-4">
-          <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#102347] bg-[#E6C98F] px-3.5 py-1 rounded-md">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#760504] bg-white px-3.5 py-1 rounded-md">
             Regulated UK Partner
           </span>
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-serif">
             Working in Partnership with Gatehouse Awards
           </h2>
-          <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+          <p class="text-white/85 text-sm sm:text-base leading-relaxed">
             Gatehouse Awards (GA) is a leading UK awarding organisation recognised by <strong class="text-white">Ofqual</strong>, the qualifications regulator in England. Infinity International Skills Development Ltd collaborates with Gatehouse Awards to promote selected qualifications in business, management, innovation, entrepreneurship and international foundation studies.
           </p>
           <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-3.5 pt-3">
             <a
               href="/partner"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-lg text-xs font-bold bg-[#B8893B] hover:bg-[#A3762D] text-white transition-colors"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-lg text-xs font-bold bg-white text-[#760504] hover:bg-[#EAEBEC] transition-colors"
             >
               About Our Partnership
             </a>
@@ -550,7 +383,7 @@ function getCourseTheme(level: string, category: string) {
               href="https://gatehouseawards.org/"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-lg text-xs font-semibold border border-white/30 text-white hover:bg-white/10 transition-colors"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-lg text-xs font-semibold border border-white/35 text-white hover:bg-white/10 transition-colors"
             >
               Visit GatehouseAwards.org ↗
             </a>
@@ -558,17 +391,17 @@ function getCourseTheme(level: string, category: string) {
         </div>
 
         <div class="lg:col-span-4">
-          <div class="p-6 sm:p-7 rounded-xl bg-[#FAF4E8] text-[#102347] text-center space-y-3 border border-[#DFC99B]">
-            <div class="w-12 h-12 mx-auto rounded-lg bg-[#102347] text-[#E6C98F] flex items-center justify-center">
+          <div class="p-6 sm:p-7 rounded-xl bg-white text-[#18181b] text-center space-y-3 shadow-md">
+            <div class="w-12 h-12 mx-auto rounded-lg bg-[#760504] text-white flex items-center justify-center">
               <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
               </svg>
             </div>
-            <div class="text-lg font-serif font-bold text-[#102347]">Ofqual Regulated</div>
-            <p class="text-xs text-slate-700 leading-relaxed">
+            <div class="text-lg font-serif font-bold text-[#18181b]">Ofqual Regulated</div>
+            <p class="text-xs text-[#28292b] leading-relaxed">
               All promoted qualifications meet strict national quality standards established by England's regulator.
             </p>
-            <div class="pt-2 border-t border-[#DFC99B] text-[11px] font-bold uppercase tracking-wider text-[#174E3B]">
+            <div class="pt-2 border-t border-black/10 text-[11px] font-bold uppercase tracking-wider text-[#760504]">
               UK Government Standards
             </div>
           </div>
@@ -577,17 +410,17 @@ function getCourseTheme(level: string, category: string) {
     </div>
   </section>
 
-  <!-- CTA Box: Solid Heritage Forest Green -->
-  <section class="py-14 sm:py-20 container-site">
-    <div class="bg-[#174E3B] rounded-2xl p-6 sm:p-14 text-white shadow-lg grid md:grid-cols-12 gap-8 items-center">
+  <!-- CTA Box: Clean Charcoal Contrast Panel above Crimson Footer -->
+  <section class="pt-14 sm:pt-20 container-site">
+    <div class="bg-[#EAEBEC] border border-black/10 rounded-2xl p-6 sm:p-14 text-[#18181b] grid md:grid-cols-12 gap-8 items-center">
       <div class="md:col-span-7 space-y-3">
-        <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#E6C98F]">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#760504]">
           Direct Consultation
         </span>
-        <h2 class="text-3xl sm:text-4xl text-white font-serif leading-tight">
+        <h2 class="text-3xl sm:text-4xl text-[#18181b] font-serif leading-tight">
           Have questions about enrolment or entry requirements?
         </h2>
-        <p class="text-[#D4ECE0] text-base leading-relaxed max-w-xl">
+        <p class="text-[#28292b] text-base leading-relaxed max-w-xl">
           Speak directly with our London advisory team. We assist learners from Bangladesh and around the world with qualification selection and study planning.
         </p>
       </div>
@@ -597,7 +430,7 @@ function getCourseTheme(level: string, category: string) {
           href="https://wa.me/442045692266?text=Hello%2C%20I%20am%20enquiring%20about%20enrolment%20and%20course%20information."
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-sm font-bold bg-[#B8893B] hover:bg-[#A3762D] text-white transition-colors text-center"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors text-center"
         >
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.075-2.227-.557-1.745-.722-2.883-2.502-2.97-2.618-.087-.116-.708-.941-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.087-.179.182-.077.357.101.174.453.748.971 1.209.669.595 1.233.78 1.408.867.174.087.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.158.572 4.184 1.574 5.938l-1.574 5.754 5.922-1.553c1.706.942 3.666 1.477 5.753 1.477 6.627 0 12-5.373 12-12 0-6.627-5.373-12-12-12z" />
@@ -606,7 +439,7 @@ function getCourseTheme(level: string, category: string) {
         </a>
         <a
           href="/contact"
-          class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-sm font-bold bg-white hover:bg-[#FAF8F4] text-[#102347] transition-colors text-center"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-sm font-bold bg-[#760504] hover:bg-[#941210] text-white transition-colors text-center"
         >
           <span>Send an Online Enquiry</span>
           <span>→</span>

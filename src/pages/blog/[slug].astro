@@ -37,18 +37,18 @@ const formattedDate = new Date(post.publishedAt || Date.now()).toLocaleDateStrin
 >
   <article class="max-w-4xl mx-auto px-5 sm:px-8 py-12 sm:py-16 bg-white">
     <!-- Breadcrumb -->
-    <nav class="flex items-center gap-2 text-xs text-slate-500 mb-8">
-      <a href="/" class="hover:text-slate-900">Home</a>
+    <nav class="flex items-center gap-2 text-xs text-[#54595f] mb-8">
+      <a href="/" class="hover:text-[#760504] transition-colors">Home</a>
       <span>/</span>
-      <a href="/blog" class="hover:text-slate-900">Blog</a>
+      <a href="/blog" class="hover:text-[#760504] transition-colors">Blog</a>
       <span>/</span>
-      <span class="text-slate-700 truncate max-w-xs">{post.title}</span>
+      <span class="text-[#18181b] truncate max-w-xs">{post.title}</span>
     </nav>
 
     <!-- Post Header -->
-    <header class="mb-10 border-b border-slate-200 pb-8">
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-semibold mb-4 text-slate-500">
-        <span class="px-2.5 py-1 rounded bg-blue-50 text-blue-950 font-bold uppercase tracking-wider text-[11px]">
+    <header class="mb-10 border-b border-black/10 pb-8">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-semibold mb-4 text-[#54595f]">
+        <span class="px-2.5 py-1 rounded bg-[#FDF2F2] text-[#760504] font-bold uppercase tracking-wider text-[11px]">
           {post.category}
         </span>
         <span>•</span>
@@ -59,17 +59,17 @@ const formattedDate = new Date(post.publishedAt || Date.now()).toLocaleDateStrin
         <span>{readingTimeMinutes} min read</span>
       </div>
 
-      <h1 class="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight font-serif leading-tight mb-6">
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#18181b] tracking-tight font-serif leading-tight mb-6">
         {post.title}
       </h1>
 
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-sm">
+        <div class="w-10 h-10 rounded-full bg-[#EAEBEC] text-[#760504] flex items-center justify-center font-bold text-sm">
           {post.author.charAt(0)}
         </div>
         <div>
-          <div class="text-sm font-semibold text-slate-900">{post.author}</div>
-          <div class="text-xs text-slate-500">Educational Advisor</div>
+          <div class="text-sm font-semibold text-[#18181b]">{post.author}</div>
+          <div class="text-xs text-[#54595f]">Educational Advisor</div>
         </div>
       </div>
     </header>

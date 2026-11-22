@@ -1,0 +1,152 @@
+---
+import type { Course } from '../data/courses';
+import { getCourseVisual } from '../data/courses';
+
+interface Props {
+  course: Course;
+  href?: string;
+  modalTrigger?: boolean;
+  cardId?: string;
+}
+
+const { course, href = `/courses#${course.id}`, modalTrigger = false, cardId } = Astro.props;
+const visual = getCourseVisual(course);
+---
+
+<article
+  id={cardId}
+  class="group scroll-mt-32 bg-white border border-black/8 rounded-tl-[52px] rounded-br-[52px] rounded-tr-none rounded-bl-none p-3 pb-7 shadow-[0_0_16px_rgba(0,0,0,0.12)] hover:shadow-[0_10px_28px_rgba(0,0,0,0.16)] transition-all flex flex-col justify-between"
+>
+  <div>
+    <!-- Framed Asymmetric Course Thumbnail -->
+    {modalTrigger ? (
+      <button
+        type="button"
+        data-open-course={course.id}
+        class="block w-full text-left relative aspect-[16/10] rounded-tl-[42px] overflow-hidden bg-[#FDF8F8] cursor-pointer"
+        aria-label={`View details for ${course.title}`}
+      >
+        <img
+          src={visual.image}
+          alt={visual.alt}
+          class="w-full h-full object-cover object-right group-hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#FDF8F8] via-[#FDF8F8]/88 via-45% to-transparent" aria-hidden="true"></div>
+
+        <div class="absolute inset-y-0 left-0 flex flex-col justify-center pl-4 pr-10 pb-3 max-w-[82%]">
+          <span class="text-[11px] font-medium text-[#28292b] leading-tight">
+            {visual.eyebrow}
+          </span>
+          <span class="text-sm sm:text-[15px] font-bold text-[#760504] leading-tight mt-0.5 font-serif">
+            {visual.focus}
+          </span>
+        </div>
+
+        <svg
+          viewBox="0 0 400 28"
+          preserveAspectRatio="none"
+          class="absolute bottom-0 inset-x-0 w-full h-4 pointer-events-none"
+          aria-hidden="true"
+        >
+          <path d="M0,18 C125,34 265,2 400,18 L400,28 L0,28 Z" fill="#760504" />
+        </svg>
+      </button>
+    ) : (
+      <a
+        href={href}
+        class="block relative aspect-[16/10] rounded-tl-[42px] overflow-hidden bg-[#FDF8F8]"
+      >
+        <img
+          src={visual.image}
+          alt={visual.alt}
+          class="w-full h-full object-cover object-right group-hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#FDF8F8] via-[#FDF8F8]/88 via-45% to-transparent" aria-hidden="true"></div>
+
+        <div class="absolute inset-y-0 left-0 flex flex-col justify-center pl-4 pr-10 pb-3 max-w-[82%]">
+          <span class="text-[11px] font-medium text-[#28292b] leading-tight">
+            {visual.eyebrow}
+          </span>
+          <span class="text-sm sm:text-[15px] font-bold text-[#760504] leading-tight mt-0.5 font-serif">
+            {visual.focus}
+          </span>
+        </div>
+
+        <svg
+          viewBox="0 0 400 28"
+          preserveAspectRatio="none"
+          class="absolute bottom-0 inset-x-0 w-full h-4 pointer-events-none"
+          aria-hidden="true"
+        >
+          <path d="M0,18 C125,34 265,2 400,18 L400,28 L0,28 Z" fill="#760504" />
+        </svg>
+      </a>
+    )}
+
+    <!-- Card Title & Subtle Metadata -->
+    <div class="px-2.5 pt-4">
+      <h3 class="font-sans text-[17px] leading-snug font-bold text-[#18181b] group-hover:text-[#760504] transition-colors">
+        {modalTrigger ? (
+          <button
+            type="button"
+            data-open-course={course.id}
+            class="text-left cursor-pointer hover:text-[#760504] transition-colors"
+          >
+            {course.title}
+          </button>
+        ) : (
+          <a href={href}>{course.title}</a>
+        )}
+      </h3>
+      <div class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[#54595f]">
+        <span>{course.awardingBody}</span>
+        {course.credits && (
+          <>
+            <span>•</span>
+            <span class="font-semibold text-[#760504]">{course.credits} Credits</span>
+          </>
+        )}
+        {course.qualificationRef && !course.qualificationRef.toLowerCase().includes('confirmed') && (
+          <>
+            <span>•</span>
+            <span class="font-mono">{course.qualificationRef}</span>
+          </>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Leaf CTA -->
+  <div class="px-2.5 pt-5 flex items-center justify-between gap-2">
+    {modalTrigger ? (
+      <button
+        type="button"
+        data-open-course={course.id}
+        class="inline-flex items-center justify-center px-6 py-2.5 rounded-tl-[16px] rounded-br-[16px] rounded-tr-none rounded-bl-none bg-[#760504] hover:bg-[#941210] text-white text-xs font-bold transition-all hover:scale-[0.98] cursor-pointer"
+      >
+        Read more
+      </button>
+    ) : (
+      <a
+        href={href}
+        class="inline-flex items-center justify-center px-6 py-2.5 rounded-tl-[16px] rounded-br-[16px] rounded-tr-none rounded-bl-none bg-[#760504] hover:bg-[#941210] text-white text-xs font-bold transition-all hover:scale-[0.98]"
+      >
+        Read more
+      </a>
+    )}
+    <a
+      href={`https://wa.me/442045692266?text=Hello%2C%20I%20am%20enquiring%20about%20${encodeURIComponent(course.title)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={`Ask on WhatsApp about ${course.shortTitle}`}
+      aria-label={`Ask on WhatsApp about ${course.title}`}
+      class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition-colors shrink-0"
+    >
+      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.075-2.227-.557-1.745-.722-2.883-2.502-2.97-2.618-.087-.116-.708-.941-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.087-.179.182-.077.357.101.174.453.748.971 1.209.669.595 1.233.78 1.408.867.174.087.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.158.572 4.184 1.574 5.938l-1.574 5.754 5.922-1.553c1.706.942 3.666 1.477 5.753 1.477 6.627 0 12-5.373 12-12 0-6.627-5.373-12-12-12z" />
+      </svg>
+    </a>
+  </div>
+</article>

@@ -1,17 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #f4f7fb;
-  --color-brand-100: #e5edf7;
-  --color-brand-600: #1d4ed8;
-  --color-brand-700: #1e40af;
-  --color-brand-800: #0f2b5c;
-  --color-brand-900: #0a1b3a;
-  
-  --color-amber-500: #f59e0b;
-  --color-amber-600: #d97706;
-  --color-amber-700: #b45309;
-  
+  --color-brand-50: #fdf2f2;
+  --color-brand-100: #fbe5e5;
+  --color-brand-200: #f5c6c6;
+  --color-brand-600: #941210;
+  --color-brand-700: #760504;
+  --color-brand-800: #760504;
+  --color-brand-900: #560303;
+
+  --color-surface-gray: #eaebec;
+  --color-ink-heading: #18181b;
+  --color-ink-body: #28292b;
+  --color-ink-muted: #54595f;
+
+  --color-amber-500: #d49b27;
+  --color-amber-600: #b88218;
+  --color-amber-700: #93650f;
+
   --color-emerald-500: #10b981;
   --color-emerald-600: #059669;
   --color-emerald-700: #047857;
@@ -24,7 +30,7 @@
   body {
     font-family: var(--font-sans);
     background-color: #ffffff;
-    color: #334155;
+    color: #28292b;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -33,7 +39,7 @@
 
   h1, h2, h3 {
     font-family: var(--font-serif);
-    color: #0a1b3a;
+    color: #18181b;
     font-weight: 600;
     letter-spacing: -0.015em;
   }
@@ -41,31 +47,35 @@
 
 @layer components {
   .container-site {
-    @apply max-w-6xl mx-auto px-5 sm:px-8;
+    @apply max-w-[1360px] mx-auto px-5 sm:px-8;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold bg-brand-800 text-white hover:bg-brand-900 shadow-sm transition-all;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold bg-[#760504] text-white hover:bg-[#941210] shadow-xs transition-all;
+  }
+
+  .btn-inverted {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold bg-white text-[#760504] hover:bg-[#EAEBEC] shadow-xs transition-all;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold border border-slate-300 text-slate-800 bg-white hover:border-slate-400 hover:bg-slate-50 shadow-xs transition-all;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold border border-black/15 text-[#18181b] bg-white hover:border-[#760504] hover:text-[#760504] shadow-xs transition-all;
   }
 
   .btn-whatsapp {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition-all;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs transition-all;
   }
 
-  .btn-amber {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold bg-amber-600 text-white hover:bg-amber-700 shadow-sm transition-all;
+  .card-editorial {
+    @apply bg-white rounded-2xl border border-black/8 shadow-[0_6px_24px_rgba(0,0,0,0.05)];
   }
 
   .link-arrow {
-    @apply inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-900 underline-offset-4 hover:underline;
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold text-[#760504] hover:text-[#941210] underline-offset-4 hover:underline;
   }
 
   .prose-body p {
-    @apply text-slate-600 leading-[1.8] text-[17px];
+    @apply text-[#28292b] leading-[1.8] text-[17px];
   }
   .prose-body p + p {
     @apply mt-5;
