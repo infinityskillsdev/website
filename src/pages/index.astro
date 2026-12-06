@@ -1,9 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import CourseCard from '../components/CourseCard.astro';
-import { courses } from '../data/courses';
+import { visibleCourses } from '../data/courses';
 
-const featured = courses.filter((c) => c.highlight).slice(0, 4);
+const featured = visibleCourses.slice(0, 3);
 
 const services = [
   {
@@ -96,7 +96,7 @@ const pathwaySteps = [
             </svg>
           </a>
           <a
-            href="https://wa.me/442045692266?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20UK%20qualifications%20and%20admissions."
+            href="https://wa.me/447459947938?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20UK%20qualifications%20and%20admissions."
             target="_blank"
             rel="noopener noreferrer"
             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-xs"
@@ -155,8 +155,8 @@ const pathwaySteps = [
           </svg>
         </div>
         <div>
-          <div class="font-bold text-base leading-snug text-[#18181b]">11 Qualifications</div>
-          <div class="text-xs text-[#54595f] mt-0.5">Levels 2 to 5 Diplomas</div>
+          <div class="font-bold text-base leading-snug text-[#18181b]">Specialist Prep Courses</div>
+          <div class="text-xs text-[#54595f] mt-0.5">Life in the UK, SERU &amp; Topographical</div>
         </div>
       </div>
 
@@ -193,7 +193,7 @@ const pathwaySteps = [
         </div>
         <div>
           <div class="font-bold text-base leading-snug text-[#18181b]">WhatsApp Support</div>
-          <div class="text-xs text-[#54595f] mt-0.5">+44 20 4569 2266</div>
+          <div class="text-xs text-[#54595f] mt-0.5">+44 7459 947938</div>
         </div>
       </div>
     </div>
@@ -249,7 +249,7 @@ const pathwaySteps = [
         </p>
         <div class="mt-5 flex flex-col sm:flex-row sm:justify-start md:justify-center gap-3">
           <a
-            href="https://wa.me/442045692266?text=Hello%2C%20I%20am%20from%20Bangladesh%20and%20would%20like%20guidance%20on%20UK%20course%20progression."
+            href="https://wa.me/447459947938?text=Hello%2C%20I%20am%20from%20Bangladesh%20and%20would%20like%20guidance%20on%20UK%20course%20progression."
             target="_blank"
             rel="noopener noreferrer"
             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
@@ -268,7 +268,7 @@ const pathwaySteps = [
   </section>
 
   <!-- Educational Services (Cool Light Gray Band) -->
-  <section class="py-14 sm:py-20 lg:py-24 bg-[#EAEBEC] border-b border-black/8">
+  <section id="services" class="scroll-mt-24 py-14 sm:py-20 lg:py-24 bg-[#EAEBEC] border-b border-black/8">
     <div class="container-site">
       <div class="max-w-2xl">
         <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#760504] bg-white border border-black/10 px-3.5 py-1 rounded-md mb-3">
@@ -328,29 +328,29 @@ const pathwaySteps = [
     </div>
   </section>
 
-  <!-- Featured Qualifications (White Canvas) -->
+  <!-- Featured Courses (White Canvas) -->
   <section class="py-14 sm:py-20 lg:py-24 bg-white">
     <div class="container-site">
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 sm:mb-12">
         <div class="max-w-2xl">
           <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#760504] bg-[#FDF2F2] border border-[#f5c6c6] px-3.5 py-1 rounded-md mb-3">
-            Regulated Programmes
+            Preparation Programmes
           </span>
-          <h2 class="text-3xl md:text-4xl text-[#18181b] font-serif">Featured Gatehouse Awards Diplomas</h2>
+          <h2 class="text-3xl md:text-4xl text-[#18181b] font-serif">Our Featured Courses</h2>
           <p class="mt-3 text-[#54595f] text-base sm:text-lg">
-            Regulated qualifications in business innovation, management and international foundation studies.
+            Focused classroom and practical preparation for the Life in the UK test and TfL Private Hire assessments.
           </p>
         </div>
         <a
           href="/courses"
           class="btn-primary !py-2.5 !px-5 shrink-0 md:self-auto self-start"
         >
-          <span>View All 11 Qualifications</span>
+          <span>View All Courses</span>
           <span>→</span>
         </a>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {featured.map((c) => (
           <CourseCard course={c} href={`/courses#${c.id}`} />
         ))}
@@ -427,7 +427,7 @@ const pathwaySteps = [
 
       <div class="md:col-span-5 flex flex-col sm:flex-row md:flex-col gap-3 justify-center">
         <a
-          href="https://wa.me/442045692266?text=Hello%2C%20I%20am%20enquiring%20about%20enrolment%20and%20course%20information."
+          href="https://wa.me/447459947938?text=Hello%2C%20I%20am%20enquiring%20about%20enrolment%20and%20course%20information."
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors text-center"
@@ -435,7 +435,7 @@ const pathwaySteps = [
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.075-2.227-.557-1.745-.722-2.883-2.502-2.97-2.618-.087-.116-.708-.941-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.087-.179.182-.077.357.101.174.453.748.971 1.209.669.595 1.233.78 1.408.867.174.087.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.158.572 4.184 1.574 5.938l-1.574 5.754 5.922-1.553c1.706.942 3.666 1.477 5.753 1.477 6.627 0 12-5.373 12-12 0-6.627-5.373-12-12-12z" />
           </svg>
-          <span>Chat on WhatsApp (+44 20 4569 2266)</span>
+          <span>Chat on WhatsApp (+44 7459 947938)</span>
         </a>
         <a
           href="/contact"

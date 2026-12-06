@@ -2,37 +2,33 @@
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import CourseCard from '../components/CourseCard.astro';
-import { courses } from '../data/courses';
+import { visibleCourses } from '../data/courses';
 
-const groups = [
-  { id: 'business-management', name: 'Business & Management' },
-  { id: 'international-foundation', name: 'International Foundation' },
-  { id: 'business-administration', name: 'Business Administration' },
-] as const;
-
+const categories = Array.from(new Set(visibleCourses.map((c) => c.category)));
 const hasRef = (ref?: string) => !!ref && !ref.toLowerCase().includes('confirmed');
+const toAnchorId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 
 <Layout
   path="/courses"
   title="Explore Our Courses"
-  description="Gatehouse Awards qualifications in business, management, innovation, entrepreneurship and business administration, from Level 2 to Level 5."
+  description="Preparation courses for Life in the UK, SERU by TfL, and TfL Topographical Test assessments at Infinity International Skills Development Ltd."
 >
   <PageHeader
     breadcrumb="Courses"
     title="Explore our courses"
-    intro="A selection of Gatehouse Awards qualifications in business, management, innovation, entrepreneurship and business administration, supporting learners at different stages of their academic and professional development."
+    intro="Structured preparation classes for the Life in the UK citizenship test and Transport for London (TfL) SERU and Topographical licensing assessments."
   />
 
-  <!-- Top Advice Callout for Bangladeshi & International Applicants -->
+  <!-- Top Advice Callout -->
   <section class="bg-[#EAEBEC] border-b border-black/8 py-3.5">
     <div class="container-site flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-xs sm:text-sm text-[#18181b]">
       <div class="flex items-start sm:items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-[#760504] mt-1.5 sm:mt-0 shrink-0"></span>
-        <span><strong>Student Advice:</strong> Need help selecting between Level 3 Foundation or Level 4/5 Management? Contact our advisors directly.</span>
+        <span><strong>Student Advice:</strong> Need help choosing between Life in the UK, SERU, or Topographical Test preparation? Contact our advisors directly.</span>
       </div>
       <a
-        href="https://wa.me/442045692266?text=Hello%2C%20I%20would%20like%20course%20recommendations%20for%20my%20academic%20background."
+        href="https://wa.me/447459947938?text=Hello%2C%20I%20would%20like%20course%20recommendations%20for%20my%20upcoming%20test."
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:text-emerald-800 underline flex-shrink-0"
@@ -51,11 +47,11 @@ const hasRef = (ref?: string) => !!ref && !ref.toLowerCase().includes('confirmed
           <nav aria-label="Course categories" class="bg-[#EAEBEC]/70 p-5 rounded-2xl border border-black/8">
             <h2 class="font-sans text-xs font-bold uppercase tracking-wider text-[#760504] mb-3">Categories</h2>
             <ul class="space-y-2.5 text-sm">
-              {groups.map((g) => (
+              {categories.map((cat) => (
                 <li>
-                  <a href={`#${g.id}`} class="font-medium text-[#18181b] hover:text-[#760504] hover:underline transition-colors">
-                    {g.name}
-                    <span class="text-xs text-[#54595f] font-mono"> ({courses.filter((c) => c.category === g.name).length})</span>
+                  <a href={`#${toAnchorId(cat)}`} class="font-medium text-[#18181b] hover:text-[#760504] hover:underline transition-colors">
+                    {cat}
+                    <span class="text-xs text-[#54595f] font-mono"> ({visibleCourses.filter((c) => c.category === cat).length})</span>
                   </a>
                 </li>
               ))}
@@ -67,10 +63,10 @@ const hasRef = (ref?: string) => !!ref && !ref.toLowerCase().includes('confirmed
               <span>Direct Consultation</span>
             </div>
             <p class="text-xs text-emerald-900 leading-relaxed">
-              We provide fast guidance for learners in Bangladesh on qualification recognition and admissions.
+              Speak directly with our advisory team for class schedules, test booking guidance, and enrolment details.
             </p>
             <a
-              href="https://wa.me/442045692266?text=Hello%2C%20I%20need%20help%20choosing%20a%20Gatehouse%20Awards%20course."
+              href="https://wa.me/447459947938?text=Hello%2C%20I%20need%20help%20enrolling%20in%20a%20preparation%20course."
               target="_blank"
               rel="noopener noreferrer"
               class="btn-whatsapp w-full !text-xs !py-2 text-center"
@@ -83,14 +79,14 @@ const hasRef = (ref?: string) => !!ref && !ref.toLowerCase().includes('confirmed
 
       <!-- Course Card Grids by Category -->
       <div class="flex-1 min-w-0 space-y-16">
-        {groups.map((g) => {
-          const groupCourses = courses.filter((c) => c.category === g.name);
+        {categories.map((cat) => {
+          const groupCourses = visibleCourses.filter((c) => c.category === cat);
           return (
-            <section id={g.id} class="scroll-mt-32">
+            <section id={toAnchorId(cat)} class="scroll-mt-32">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-8 border-b-2 border-[#760504]">
-                <h2 class="text-2xl md:text-3xl text-[#18181b]">{g.name}</h2>
+                <h2 class="text-2xl md:text-3xl text-[#18181b]">{cat}</h2>
                 <span class="text-xs font-bold px-2.5 py-1 rounded bg-[#EAEBEC] text-[#18181b] font-mono shrink-0 whitespace-nowrap">
-                  {groupCourses.length} Qualifications
+                  {groupCourses.length} Courses
                 </span>
               </div>
 
@@ -104,14 +100,14 @@ const hasRef = (ref?: string) => !!ref && !ref.toLowerCase().includes('confirmed
         })}
 
         <div class="p-6 rounded-xl bg-[#EAEBEC] border border-black/8 text-sm text-[#28292b] leading-relaxed">
-          <strong class="text-[#18181b] font-semibold">Regulatory transparency:</strong> These qualifications are awarded by Gatehouse Awards, an awarding organisation recognised by Ofqual in England. Infinity International Skills Development Ltd promotes selected qualifications and provides dedicated learner guidance and admissions support.
+          <strong class="text-[#18181b] font-semibold">Assessment notice:</strong> Preparation classes provide structured tuition, revision materials, and practice mock tests. Official examinations are booked and sat separately at approved Home Office or Transport for London (TfL) assessment centres.
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Hidden SSR Templates for Qualification Detail Modal -->
-  {courses.map((c) => (
+  <!-- Hidden SSR Templates for Course Detail Modal -->
+  {visibleCourses.map((c) => (
     <template id={`course-template-${c.id}`}>
       <div class="bg-[#760504] text-white px-6 py-5 sm:px-8 sm:py-6 flex items-start justify-between gap-4">
         <div>
@@ -130,7 +126,7 @@ const hasRef = (ref?: string) => !!ref && !ref.toLowerCase().includes('confirmed
           type="button"
           data-close-modal
           class="shrink-0 w-9 h-9 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
-          aria-label="Close qualification details"
+          aria-label="Close course details"
         >
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -141,7 +137,7 @@ const hasRef = (ref?: string) => !!ref && !ref.toLowerCase().includes('confirmed
       <div class="p-6 sm:p-8 grid md:grid-cols-12 gap-8 bg-white">
         <div class="md:col-span-7 space-y-6">
           <div>
-            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#760504] mb-2">Qualification Overview</h3>
+            <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-[#760504] mb-2">Course Overview</h3>
             <p class="text-[15px] text-[#28292b] leading-[1.75]">{c.overview}</p>
           </div>
 
@@ -156,13 +152,25 @@ const hasRef = (ref?: string) => !!ref && !ref.toLowerCase().includes('confirmed
         <div class="md:col-span-5 space-y-4">
           <dl class="bg-[#EAEBEC]/70 rounded-xl p-5 text-sm divide-y divide-black/10 border border-black/8">
             <div class="flex justify-between gap-4 pb-3">
-              <dt class="text-[#54595f]">Awarding body</dt>
+              <dt class="text-[#54595f]">Syllabus</dt>
               <dd class="text-[#18181b] font-semibold text-right shrink-0">{c.awardingBody}</dd>
             </div>
             <div class="flex justify-between gap-4 py-3">
-              <dt class="text-[#54595f]">Level</dt>
+              <dt class="text-[#54595f]">Programme Type</dt>
               <dd class="text-[#18181b] font-medium text-right shrink-0">{c.level}</dd>
             </div>
+            {c.duration && (
+              <div class="flex justify-between gap-4 py-3">
+                <dt class="text-[#54595f]">Schedule</dt>
+                <dd class="text-[#18181b] font-medium text-right">{c.duration}</dd>
+              </div>
+            )}
+            {c.format && (
+              <div class="flex justify-between gap-4 py-3">
+                <dt class="text-[#54595f]">Format</dt>
+                <dd class="text-[#18181b] font-medium text-right">{c.format}</dd>
+              </div>
+            )}
             {hasRef(c.qualificationRef) && (
               <div class="flex justify-between gap-4 py-3">
                 <dt class="text-[#54595f]">Qualification Ref</dt>
@@ -191,7 +199,7 @@ const hasRef = (ref?: string) => !!ref && !ref.toLowerCase().includes('confirmed
 
           <div class="space-y-2.5">
             <a
-              href={`https://wa.me/442045692266?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20${encodeURIComponent(c.title)}`}
+              href={`https://wa.me/447459947938?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20${encodeURIComponent(c.title)}`}
               target="_blank"
               rel="noopener noreferrer"
               class="btn-whatsapp w-full text-center"
@@ -206,20 +214,22 @@ const hasRef = (ref?: string) => !!ref && !ref.toLowerCase().includes('confirmed
             </a>
           </div>
 
-          <a
-            href={c.specificationUrl || 'https://gatehouseawards.org/'}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="block text-center text-xs text-[#54595f] hover:text-[#760504] hover:underline pt-1"
-          >
-            View Official Specification at Gatehouse Awards ↗
-          </a>
+          {c.specificationUrl && (
+            <a
+              href={c.specificationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block text-center text-xs text-[#54595f] hover:text-[#760504] hover:underline pt-1"
+            >
+              View Official Specification ↗
+            </a>
+          )}
         </div>
       </div>
     </template>
   ))}
 
-  <!-- Qualification Detail Dialog -->
+  <!-- Course Detail Dialog -->
   <dialog
     id="course-detail-modal"
     class="m-auto w-[calc(100%-2rem)] max-w-4xl rounded-tl-[36px] rounded-br-[36px] rounded-tr-xl rounded-bl-xl p-0 border border-black/10 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-[2px] overflow-hidden"

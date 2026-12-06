@@ -102,6 +102,12 @@ const visual = getCourseVisual(course);
       </h3>
       <div class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[#54595f]">
         <span>{course.awardingBody}</span>
+        {course.duration && (
+          <>
+            <span>•</span>
+            <span class="font-semibold text-[#760504]">{course.duration}</span>
+          </>
+        )}
         {course.credits && (
           <>
             <span>•</span>
@@ -137,7 +143,7 @@ const visual = getCourseVisual(course);
       </a>
     )}
     <a
-      href={`https://wa.me/442045692266?text=Hello%2C%20I%20am%20enquiring%20about%20${encodeURIComponent(course.title)}`}
+      href={`https://wa.me/447459947938?text=Hello%2C%20I%20am%20enquiring%20about%20${encodeURIComponent(course.title)}`}
       target="_blank"
       rel="noopener noreferrer"
       title={`Ask on WhatsApp about ${course.shortTitle}`}

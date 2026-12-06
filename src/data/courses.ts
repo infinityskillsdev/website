@@ -3,10 +3,16 @@ export interface Course {
   slug: string;
   title: string;
   shortTitle: string;
-  category: 'Business & Management' | 'International Foundation' | 'Business Administration';
+  category:
+    | 'Test & Licensing Preparation'
+    | 'Business & Management'
+    | 'International Foundation'
+    | 'Business Administration';
   level: string;
   levelNumber: number;
   ageRequirement?: string;
+  duration?: string;
+  format?: string;
   overview: string;
   targetAudience: string[];
   qualificationRef?: string;
@@ -16,6 +22,7 @@ export interface Course {
   awardingBody: string;
   specificationUrl?: string;
   highlight?: boolean;
+  hidden?: boolean;
 }
 
 export interface CourseVisual {
@@ -26,6 +33,24 @@ export interface CourseVisual {
 }
 
 const COURSE_VISUALS: Record<string, CourseVisual> = {
+  'life-in-the-uk-preparation': {
+    image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=900&q=75&auto=format&fit=crop',
+    alt: 'London skyline representing Life in the UK test preparation',
+    eyebrow: 'Home Office Test Prep',
+    focus: 'Life in the UK',
+  },
+  'seru-by-tfl-preparation': {
+    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=75&auto=format&fit=crop',
+    alt: 'Learners preparing for the TfL SERU assessment',
+    eyebrow: 'TfL PHV Assessment',
+    focus: 'SERU Preparation',
+  },
+  'topographical-test-preparation-tfl': {
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=75&auto=format&fit=crop',
+    alt: 'Route planning and map study workspace for TfL Topographical test',
+    eyebrow: 'TfL PHV Assessment',
+    focus: 'Topographical Test',
+  },
   'ga-level-2-skills-for-business': {
     image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=75&auto=format&fit=crop',
     alt: 'Learners building foundational business skills',
@@ -107,6 +132,72 @@ export function getCourseVisual(course: Course): CourseVisual {
 
 export const courses: Course[] = [
   {
+    id: 'life-in-the-uk-preparation',
+    slug: 'life-in-the-uk-preparation-classes',
+    title: 'Life in the UK Preparation Classes',
+    shortTitle: 'Life in the UK Test Prep',
+    category: 'Test & Licensing Preparation',
+    level: 'Test Preparation',
+    levelNumber: 0,
+    duration: '5-Day Intensive (Mon–Fri) & Flexible Options',
+    format: 'Instructor-led classes + daily practice tests',
+    overview:
+      'Structured preparation classes designed to help candidates pass the official Life in the UK test required for Indefinite Leave to Remain (ILR) or British Citizenship. Lessons systematically cover British history, modern thriving society (culture, sport, arts, and traditions), and UK government, law, and civic responsibilities using visual learning aids and daily practice tests based on official syllabus topics.',
+    targetAudience: [
+      'Applicants preparing for Indefinite Leave to Remain (ILR) or British Citizenship.',
+      'Learners who prefer guided, classroom-style revision rather than memorising the handbook alone.',
+      'Candidates seeking structured mock practice tests and clear explanations of UK history and law.',
+      'Individuals looking for guidance on preparing and booking their official Home Office test.',
+    ],
+    awardingBody: 'Home Office Syllabus',
+    highlight: true,
+    hidden: false,
+  },
+  {
+    id: 'seru-by-tfl-preparation',
+    slug: 'seru-by-tfl',
+    title: 'SERU by TfL Preparation Course',
+    shortTitle: 'SERU by TfL',
+    category: 'Test & Licensing Preparation',
+    level: 'TfL Assessment Prep',
+    levelNumber: 0,
+    duration: 'Structured classes + online mock practice',
+    format: 'Classroom & computer-based exam simulation',
+    overview:
+      'Comprehensive preparation for Transport for London’s Safety, Equality and Regulatory Understanding (SERU) computer-based assessment. Training covers the TfL Private Hire Vehicle (PHV) Driver’s Handbook, driver obligations under the Private Hire Vehicles (London) Act 1998 and Equality Act 2010, passenger accessibility, safeguarding children and adults at risk, and passenger, road, and vehicle safety through targeted multiple-choice and sentence-completion practice.',
+    targetAudience: [
+      'New applicants applying for a London Private Hire Vehicle (PHV / PCO) driver licence.',
+      'Existing licensed PHV drivers required to complete TfL’s mandatory SERU assessment.',
+      'Candidates seeking structured practice on TfL handbook rules, safeguarding, and equality duties.',
+      'Drivers looking to build confidence with computer-based multiple-choice and fill-in-the-blank formats.',
+    ],
+    awardingBody: 'TfL PHV Syllabus',
+    highlight: true,
+    hidden: false,
+  },
+  {
+    id: 'topographical-test-preparation-tfl',
+    slug: 'topographical-test-preparation-by-tfl',
+    title: 'Topographical Test Preparation by TfL',
+    shortTitle: 'Topographical Test Prep',
+    category: 'Test & Licensing Preparation',
+    level: 'TfL Assessment Prep',
+    levelNumber: 0,
+    duration: 'Targeted map & route-plotting workshops',
+    format: 'Practical map reading & timed mock assessments',
+    overview:
+      'Focused preparation for the Transport for London (TfL) Topographical Skills Assessment required for London Private Hire Vehicle (PHV) licensing. Learners develop speed and precision in A–Z map reading, map scales, indexes, and grid references, compass orientation, and plotting the most direct legal routes across London—accounting for one-way streets, restricted turns, and major road structures—through timed mock exams.',
+    targetAudience: [
+      'Prospective London PHV / PCO drivers preparing for the mandatory TfL Topographical Assessment.',
+      'Candidates needing hands-on practice with map indexes, grid references, and route-planning rules.',
+      'Applicants aiming to pass confidently within TfL’s permitted assessment attempts.',
+      'Learners who benefit from timed exam-condition mock assessments and feedback.',
+    ],
+    awardingBody: 'TfL PHV Syllabus',
+    highlight: true,
+    hidden: false,
+  },
+  {
     id: 'ga-level-2-skills-for-business',
     slug: 'ga-level-2-diploma-skills-for-business',
     title: 'GA Level 2 Diploma in Skills for Business',
@@ -129,7 +220,8 @@ export const courses: Course[] = [
     credits: 48,
     awardingBody: 'Gatehouse Awards',
     specificationUrl: 'https://gatehouseawards.org/',
-    highlight: false
+    highlight: false,
+    hidden: true
   },
   {
     id: 'ga-level-3-business-innovation',
@@ -154,7 +246,8 @@ export const courses: Course[] = [
     credits: 60,
     awardingBody: 'Gatehouse Awards',
     specificationUrl: 'https://gatehouseawards.org/',
-    highlight: true
+    highlight: false,
+    hidden: true
   },
   {
     id: 'ga-level-3-business-innovation-entrepreneurial',
@@ -178,7 +271,8 @@ export const courses: Course[] = [
     tqt: '1,200',
     awardingBody: 'Gatehouse Awards',
     specificationUrl: 'https://gatehouseawards.org/',
-    highlight: false
+    highlight: false,
+    hidden: true
   },
   {
     id: 'ga-level-4-business-management',
@@ -199,7 +293,8 @@ export const courses: Course[] = [
     qualificationRef: '610/2629/3',
     awardingBody: 'Gatehouse Awards',
     specificationUrl: 'https://gatehouseawards.org/',
-    highlight: true
+    highlight: false,
+    hidden: true
   },
   {
     id: 'ga-level-5-business-management',
@@ -220,7 +315,8 @@ export const courses: Course[] = [
     qualificationRef: '610/2630/X',
     awardingBody: 'Gatehouse Awards',
     specificationUrl: 'https://gatehouseawards.org/',
-    highlight: true
+    highlight: false,
+    hidden: true
   },
   {
     id: 'ga-level-5-extended-business-management',
@@ -240,7 +336,8 @@ export const courses: Course[] = [
     qualificationRef: 'Official reference to be confirmed before publication',
     awardingBody: 'Gatehouse Awards',
     specificationUrl: 'https://gatehouseawards.org/',
-    highlight: false
+    highlight: false,
+    hidden: true
   },
   {
     id: 'ga-level-3-foundation-business-management',
@@ -260,7 +357,8 @@ export const courses: Course[] = [
     qualificationRef: '610/2245/7',
     awardingBody: 'Gatehouse Awards',
     specificationUrl: 'https://gatehouseawards.org/',
-    highlight: true
+    highlight: false,
+    hidden: true
   },
   {
     id: 'ga-level-3-foundation-business-technology',
@@ -280,7 +378,8 @@ export const courses: Course[] = [
     qualificationRef: '610/2246/9',
     awardingBody: 'Gatehouse Awards',
     specificationUrl: 'https://gatehouseawards.org/',
-    highlight: false
+    highlight: false,
+    hidden: true
   },
   {
     id: 'ga-level-3-business-admin-60',
@@ -301,7 +400,8 @@ export const courses: Course[] = [
     credits: 60,
     awardingBody: 'Gatehouse Awards',
     specificationUrl: 'https://gatehouseawards.org/',
-    highlight: false
+    highlight: false,
+    hidden: true
   },
   {
     id: 'ga-level-3-business-admin-90',
@@ -322,7 +422,8 @@ export const courses: Course[] = [
     credits: 90,
     awardingBody: 'Gatehouse Awards',
     specificationUrl: 'https://gatehouseawards.org/',
-    highlight: false
+    highlight: false,
+    hidden: true
   },
   {
     id: 'ga-level-3-business-admin-120',
@@ -343,7 +444,9 @@ export const courses: Course[] = [
     credits: 120,
     awardingBody: 'Gatehouse Awards',
     specificationUrl: 'https://gatehouseawards.org/',
-    highlight: false
+    highlight: false,
+    hidden: true
   }
 ];
 
+export const visibleCourses: Course[] = courses.filter((c) => !c.hidden);

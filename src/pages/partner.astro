@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { courses } from '../data/courses';
 ---
 
 <Layout
@@ -51,20 +50,18 @@ import { courses } from '../data/courses';
       </div>
 
       <aside class="lg:col-span-5">
-        <div class="lg:sticky lg:top-32 border border-black/8 rounded-2xl p-6 sm:p-8 bg-white shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
-          <h3 class="text-xl text-[#18181b]">Qualifications we promote</h3>
-          <p class="mt-2 text-sm text-[#54595f]">{courses.length} Gatehouse Awards qualifications, Levels 2–5</p>
-          <ul class="mt-6 space-y-3 text-[15px]">
-            {courses.map((c) => (
-              <li>
-                <a href={`/courses#${c.id}`} class="text-[#28292b] hover:text-[#760504] hover:underline underline-offset-4 transition-colors">
-                  {c.title.replace('GA ', '')}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div class="mt-8 pt-6 border-t border-black/10 flex flex-col gap-3">
-            <a href="/courses" class="btn-primary">View course details</a>
+        <div class="lg:sticky lg:top-32 border border-black/8 rounded-2xl p-6 sm:p-8 bg-white shadow-[0_6px_24px_rgba(0,0,0,0.05)] space-y-5">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#760504] bg-[#FDF2F2] border border-[#f5c6c6] px-3 py-1 rounded-md mb-3">
+              Ofqual Regulated
+            </span>
+            <h3 class="text-xl text-[#18181b]">Educational Guidance &amp; Support</h3>
+            <p class="mt-2 text-sm text-[#54595f] leading-relaxed">
+              Our advisory team helps learners understand UK qualification pathways, entry requirements, and progression options tailored to their goals.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-black/10 flex flex-col gap-3">
+            <a href="/contact" class="btn-primary">Speak with an Advisor</a>
             <a href="https://gatehouseawards.org/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
               Visit gatehouseawards.org ↗
             </a>
