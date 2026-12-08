@@ -35,30 +35,6 @@ const services = [
     icon: 'admissions',
   },
 ];
-
-const pathwaySteps = [
-  {
-    step: '01',
-    level: 'Level 2 & 3 Foundations',
-    title: 'Foundation & Entry Pathways',
-    description: 'Establish core business, IT, and administrative skills. Perfect for learners preparing for higher education or entering employment.',
-    target: 'Age 16+ · High School graduates',
-  },
-  {
-    step: '02',
-    level: 'Level 4 & 5 Diplomas',
-    title: 'Advanced Business & Management',
-    description: 'Equivalent in academic rigor to the first two years of a UK undergraduate degree, covering leadership, strategy, and operations.',
-    target: 'Undergraduate level study',
-  },
-  {
-    step: '03',
-    level: 'Progression & Career',
-    title: 'Degree Top-Up & Career Advancement',
-    description: 'Use your recognised credits towards university progression, Bachelor top-up degrees, or managerial positions in the international marketplace.',
-    target: 'University & Professional roles',
-  },
-];
 ---
 
 <Layout
@@ -128,26 +104,13 @@ const pathwaySteps = [
             fetchpriority="high"
           />
         </div>
-
-        <!-- Crisp White & Crimson Accreditation Card -->
-        <div class="mt-4 sm:mt-0 flex sm:absolute sm:-bottom-5 sm:-left-5 bg-white text-[#18181b] rounded-xl px-4 py-3.5 shadow-[0_10px_28px_rgba(0,0,0,0.18)] items-center gap-3 border border-black/8">
-          <div class="w-9 h-9 rounded-lg bg-[#760504] text-white flex items-center justify-center font-bold text-base shrink-0">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <div class="text-xs leading-snug">
-            <span class="block font-bold text-[#18181b] text-sm">Ofqual Regulated</span>
-            <span class="text-[#760504] font-semibold">Gatehouse Awards Qualifications</span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
   <!-- Credibility & Fast Facts Strip: Uniform White Cards on Cool Light Gray -->
   <section class="border-b border-black/8 bg-[#EAEBEC] py-8 sm:py-10">
-    <div class="container-site grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="container-site grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="flex items-center gap-4 bg-white text-[#18181b] p-5 rounded-xl border border-black/8 shadow-xs">
         <div class="w-11 h-11 rounded-lg bg-[#760504] text-white flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
@@ -157,18 +120,6 @@ const pathwaySteps = [
         <div>
           <div class="font-bold text-base leading-snug text-[#18181b]">Specialist Prep Courses</div>
           <div class="text-xs text-[#54595f] mt-0.5">Life in the UK, SERU &amp; Topographical</div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-4 bg-white text-[#18181b] p-5 rounded-xl border border-black/8 shadow-xs">
-        <div class="w-11 h-11 rounded-lg bg-[#760504] text-white flex items-center justify-center shrink-0">
-          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-          </svg>
-        </div>
-        <div>
-          <div class="font-bold text-base leading-snug text-[#18181b]">Gatehouse Awards</div>
-          <div class="text-xs text-[#54595f] mt-0.5">UK Ofqual-Regulated Body</div>
         </div>
       </div>
 
@@ -194,74 +145,6 @@ const pathwaySteps = [
         <div>
           <div class="font-bold text-base leading-snug text-[#18181b]">WhatsApp Support</div>
           <div class="text-xs text-[#54595f] mt-0.5">+44 7459 947938</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section: Progression Pathway (White Canvas) -->
-  <section class="py-14 sm:py-20 lg:py-24 bg-white border-b border-black/8">
-    <div class="container-site">
-      <div class="text-left md:text-center max-w-3xl md:mx-auto mb-10 sm:mb-14">
-        <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#760504] bg-[#FDF2F2] border border-[#f5c6c6] px-3.5 py-1 rounded-md mb-3">
-          Your Educational Journey
-        </span>
-        <h2 class="text-3xl md:text-4xl text-[#18181b] font-serif">
-          Progression Pathway to UK Higher Education &amp; Careers
-        </h2>
-        <p class="mt-4 text-[#54595f] text-base sm:text-lg">
-          Our qualifications provide recognised credit-bearing milestones, allowing learners to advance step-by-step from foundational learning into advanced diplomas and university degrees.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
-        {pathwaySteps.map((s) => (
-          <div class="bg-white border border-black/8 rounded-tl-[44px] rounded-br-[44px] rounded-tr-none rounded-bl-none shadow-[0_0_18px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_28px_rgba(0,0,0,0.12)] flex flex-col justify-between overflow-hidden transition-all">
-            <div class="h-1.5 w-full bg-[#760504]"></div>
-
-            <div class="p-6 sm:p-8">
-              <div class="flex items-center justify-between gap-2 mb-5">
-                <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-[#FDF2F2] text-[#760504]">
-                  {s.level}
-                </span>
-                <span class="w-9 h-9 rounded-tl-[12px] rounded-br-[12px] bg-[#760504] text-white flex items-center justify-center font-serif font-bold text-sm shrink-0">
-                  {s.step}
-                </span>
-              </div>
-              <h3 class="text-xl font-bold text-[#18181b] mb-3">{s.title}</h3>
-              <p class="text-sm text-[#28292b] leading-relaxed">{s.description}</p>
-            </div>
-
-            <div class="px-6 sm:px-8 py-4 bg-[#EAEBEC]/65 border-t border-black/8 flex items-center justify-between gap-2 text-xs text-[#28292b]">
-              <span class="font-semibold">{s.target}</span>
-              <a href="/courses" class="font-bold text-[#760504] hover:text-[#941210] underline-offset-4 hover:underline inline-flex items-center gap-1 shrink-0 whitespace-nowrap">
-                <span>Explore</span>
-                <span>→</span>
-              </a>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div class="mt-10 sm:mt-12 text-left md:text-center">
-        <p class="text-sm text-[#54595f] max-w-2xl md:mx-auto">
-          Need personalized advice on which stage aligns with your current qualifications or HSC / A-Level results?
-        </p>
-        <div class="mt-5 flex flex-col sm:flex-row sm:justify-start md:justify-center gap-3">
-          <a
-            href="https://wa.me/447459947938?text=Hello%2C%20I%20am%20from%20Bangladesh%20and%20would%20like%20guidance%20on%20UK%20course%20progression."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
-          >
-            Ask an Advisor on WhatsApp
-          </a>
-          <a
-            href="/contact"
-            class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 sm:py-2.5 rounded-lg text-xs font-semibold bg-white border border-black/15 text-[#18181b] hover:border-[#760504] hover:text-[#760504] transition-colors"
-          >
-            Book an Advisory Call
-          </a>
         </div>
       </div>
     </div>
